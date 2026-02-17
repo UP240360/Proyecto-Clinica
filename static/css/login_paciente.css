@@ -1,0 +1,208 @@
+/* ===== Fondo dinámico ===== */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;   /* ahora el contenido puede crecer */
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* ya no lo forzamos al centro fijo */
+  background: linear-gradient(180deg, #E0FFFF, #fff);
+  overflow-y: auto;    /* permite scroll vertical */
+  overflow-x: hidden;  /* evita scroll horizontal */
+}
+
+.form-container {
+  margin-top: 120px; /* separarlo de la navbar */
+}
+
+
+/* Menú de navegación */
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  display: flex;
+  justify-content: center; /* centra el menú */
+  align-items: center;
+  padding: 1rem 0;
+  z-index: 10;
+}
+
+.navbar .logo {
+  position: absolute; /* lo mantiene fijo a la izquierda */
+  left: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 150px;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar ul li a {
+  color: black;
+  font-weight: 600;
+  position: relative;
+  padding: 0.5rem 0;
+  text-decoration: none;
+  transition: color 0.3s;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Línea deslizante */
+.navbar ul li a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: black;
+  transition: width 0.3s;
+}
+
+.navbar ul li a:hover::after {
+  width: 100%;
+}
+
+
+.logo { width:150px; }
+
+/* ===== Contenedor del formulario ===== */
+.form-container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px 35px;
+  border-radius: 20px;
+  box-shadow: var(--card-shadow); /* usa el shadow de tu página */
+  width: 360px;
+  text-align: center;
+  position: relative;
+  transform: translateY(-50px);
+  animation: floatIn 1s ease forwards;
+}
+
+/* Animación de entrada */
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(-50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Título ===== */
+h2 {
+  font-size: 30px;
+  margin-bottom: 25px;
+  color: var(--accent); /* color principal de la página */
+  letter-spacing: 1px;
+  position: relative;
+}
+
+/* ===== Inputs ===== */
+input {
+  width: 100%;
+  padding: 14px 12px;
+  margin: 14px 0;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  font-size: 16px;
+}
+
+input:focus {
+  border-color: var(--primary); /* color principal de la página */
+  box-shadow: 0 0 10px rgba(0,128,128,0.2); /* ligero efecto */
+  outline: none;
+}
+
+/* ===== Botón ===== */
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  background: var(--primary);
+  color: var(--heading);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.4s ease;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 20px rgba(0,128,128,0.25);
+  background: #007777; /* ligera variación para hover */
+}
+
+/* ===== Botón volver al índice ===== */
+.btn-index {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 15px;
+  background: var(--primary);
+  color: var(--heading);
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.btn-index:hover {
+  background: #007777; /* hover suave */
+}
+
+/* ===== Texto secundario ===== */
+p {
+  margin-top: 18px;
+  color: var(--body);
+  font-size: 14px;
+}
+
+p a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+p a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+/* ===== Efectos adicionales ===== */
+.form-container::before {
+  content: '';
+  position: absolute;
+  top: -50px; left: -50px;
+  width: 100px; height: 100px;
+  background: rgba(0,128,128,0.2); /* acorde a la paleta */
+  border-radius: 50%;
+  animation: pulse 3s infinite;
+}
+
+.form-container::after {
+  content: '';
+  position: absolute;
+  bottom: -50px; right: -50px;
+  width: 120px; height: 120px;
+  background: rgba(0,200,200,0.2); /* acorde a la paleta */
+  border-radius: 50%;
+  animation: pulse 4s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 0.3; }
+  100% { transform: scale(0.8); opacity: 0.5; }
+}
+

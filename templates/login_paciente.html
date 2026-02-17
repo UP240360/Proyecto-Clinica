@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Paciente</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login_paciente.css') }}">
+</head>
+<body>
+
+  <!-- Menú de navegación -->
+  <div class="navbar">
+    <img class="logo" src="{{ url_for('static', filename='img/logo2.png') }}" alt="Logo Clínica">
+    <ul>
+      <li><a href="{{ url_for('index') }}">Inicio</a></li>
+      <li><a href="#nosotros">Sobre Nosotros</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+
+  <div class="form-container">
+    <h2>Login Paciente</h2>
+
+    <!-- FORMULARIO CORREGIDO -->
+    <form action="{{ url_for('login_paciente') }}" method="POST">
+      <input type="email" name="correo" placeholder="Correo" required>
+      <input type="password" name="password" placeholder="Contraseña" required>
+      <button type="submit">Entrar</button>
+    </form>
+
+    <p>¿No tienes cuenta?  
+      <a href="{{ url_for('register_paciente') }}">Regístrate</a>
+    </p>
+
+    <a class="btn-index" href="{{ url_for('index') }}">Regresar al inicio</a>
+  </div>
+
+  <!-- MENSAJES FLASH -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul>
+        {% for category, message in messages %}
+          <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+</body>
+</html>

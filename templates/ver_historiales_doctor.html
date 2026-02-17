@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pacientes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/historial.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Lista de Pacientes</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="table-wrapper">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Edad</th>
+                    <th>Correo</th>
+                    <th>CURP</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for paciente in pacientes %}
+                <tr>
+                    <td>{{ paciente.nombre_completo }}</td>
+                    <td>
+                        {% if paciente.fecha_nacimiento %}
+                            {{ hoy.year - paciente.fecha_nacimiento.year }}
+                        {% else %}
+                            No disponible
+                        {% endif %}
+                    </td>
+                    <td>{{ paciente.correo }}</td>
+                    <td>{{ paciente.curp }}</td>
+                    <td>
+                        <a class="btn" href="{{ url_for('historial_paciente', paciente_id=paciente.id) }}">Ver Historial</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

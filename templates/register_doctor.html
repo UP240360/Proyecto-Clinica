@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro Doctor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login_doctor.css') }}">
+  
+</head>
+<body>
+  <!-- Menú de navegación -->
+  <div class="navbar">
+    <img class="logo" src="../static/img/logo2.png" alt="Logo Clínica">
+    <ul>
+      <li><a href="{{ url_for('index') }}">Inicio</a></li>
+      <li><a href="#nosotros">Sobre Nosotros</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+  <div class="form-container">
+    <h2>Registro Doctor</h2>
+
+    <!-- Mensajes flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+
+  <input type="text" name="nombre" placeholder="Nombre completo" required>
+
+  <input type="email" name="correo" placeholder="Correo" required>
+
+  <input type="password" name="password" placeholder="Contraseña" required>
+
+  <button type="submit">Registrar</button>
+    </form>
+
+
+
+
+    <p>¿Ya tienes cuenta? <a href="{{ url_for('login_doctor') }}">Inicia sesión</a></p>
+
+    <!-- Botón para regresar al índice -->
+    <a class="btn-index" href="{{ url_for('index') }}">Regresar al inicio</a>
+  </div>
+</body>
+</html>

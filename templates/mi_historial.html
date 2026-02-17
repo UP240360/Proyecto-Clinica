@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Historial Médico</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/historial.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Mi Historial Médico</h1>
+
+    <h2>Mis Citas</h2>
+    <div class="table-wrapper">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Motivo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in citas %}
+                <tr>
+                    <td>{{ c.fecha }}</td>
+                    <td>{{ c.hora }}</td>
+                    <td>{{ c.motivo }}</td>
+                </tr>
+                {% endfor %}
+                {% if citas|length == 0 %}
+                <tr><td colspan="3" class="no-data">No tienes citas registradas</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Mis Estudios</h2>
+    <div class="table-wrapper">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Descripción</th>
+                    <th>Archivo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in estudios %}
+                <tr>
+                    <td>{{ e.fecha }}</td>
+                    <td>{{ e.descripcion }}</td>
+                    <td>
+                        <a class="btn" href="{{ url_for('static', filename='pdfs/' ~ e.archivo_pdf) }}" target="_blank">Ver PDF</a>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% if estudios|length == 0 %}
+                <tr><td colspan="3" class="no-data">No tienes estudios registrados</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

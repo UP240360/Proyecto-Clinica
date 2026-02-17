@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agenda del Doctor</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/citas.css') }}">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <img class="logo" src="{{ url_for('static', filename='img/logo2.png') }}" alt="Logo Clínica">
+
+    <ul class="nav-links">
+        <li><a href="{{ url_for('doctores') }}">Inicio</a></li>
+        <li><a href="{{ url_for('citas') }}">Agenda</a></li>
+        <li><a href="{{ url_for('logout') }}">Cerrar sesión</a></li>
+    </ul>
+
+    <div class="hamburger">
+        <span></span><span></span><span></span>
+    </div>
+</div>
+
+<!-- Contenido -->
+<div class="container">
+    <h1>Agenda de Citas</h1>
+    <p class="sub">Aquí puedes ver todas las citas registradas.</p>
+
+    <!-- FILTRO -->
+    <div class="filter-box">
+        <form method="GET">
+            <label>Filtrar por fecha:</label>
+            <input type="date" name="fecha" value="{{ request.args.get('fecha', '') }}">
+            <button type="submit" class="btn-primary">Filtrar</button>
+            <a href="{{ url_for('citas') }}" class="btn-secondary">Limpiar</a>
+        </form>
+    </div>
+
+    <!-- TABLA DE CITAS -->
+    <div class="table-wrapper">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Paciente</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Motivo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% if citas %}
+                {% for cita in citas %}
+                <tr>
+                    <td>{{ cita.paciente.nombre_completo }}</td>
+                    <td>{{ cita.fecha.strftime('%d/%m/%Y') }}</td>
+                    <td>{{ cita.hora }}</td>
+                    <td>{{ cita.motivo }}</td>
+                    <td>
+                        <a href="{{ url_for('detalle_cita', id=cita.id) }}" class="btn-table">
+                            Ver
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="5" class="no-citas">No hay citas registradas.</td>
+                </tr>
+            {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+const hamburger = document.querySelector('.hamburger');
+const nav = document.querySelector('.nav-links');
+
+hamburger.addEventListener('click', () => {
+    nav.classList.toggle('active');
+});
+</script>
+
+</body>
+</html>

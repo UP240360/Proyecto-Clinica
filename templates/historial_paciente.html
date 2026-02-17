@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Historial Médico - {{ paciente.nombre_completo }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/historial.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Historial de {{ paciente.nombre_completo }}</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <h2>Citas</h2>
+    <div class="table-wrapper">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Motivo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in citas %}
+                <tr>
+                    <td>{{ c.fecha }}</td>
+                    <td>{{ c.hora }}</td>
+                    <td>{{ c.motivo }}</td>
+                </tr>
+                {% endfor %}
+                {% if citas|length == 0 %}
+                <tr><td colspan="3" class="no-data">No hay citas registradas</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Estudios Realizados</h2>
+    <a class="btn" href="{{ url_for('subir_estudio', paciente_id=paciente.id) }}">Subir Estudio PDF</a>
+    <div class="table-wrapper">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Descripción</th>
+                    <th>Archivo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in estudios %}
+                <tr>
+                    <td>{{ e.fecha }}</td>
+                    <td>{{ e.descripcion }}</td>
+                    <td>
+                        <a class="btn" href="{{ url_for('static', filename='pdfs/' ~ e.archivo_pdf) }}" target="_blank">Ver PDF</a>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% if estudios|length == 0 %}
+                <tr><td colspan="3" class="no-data">No hay estudios registrados</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

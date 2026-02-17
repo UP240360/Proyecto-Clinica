@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Cita</title>
+
+    <!-- Íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Tu CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cita.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Agendar Cita</h2>
+
+    <form id="formCita" action="{{ url_for('agendar_cita') }}" method="POST">
+
+        <!-- Seleccionar Doctor -->
+        <div class="input-group">
+            <i class="fa-solid fa-user-doctor icon"></i>
+            <select name="doctor_id" id="doctor_id" required>
+                <option value="">Selecciona un doctor</option>
+                {% for doc in doctores %}
+                <option value="{{ doc.id }}">{{ doc.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Seleccionar Fecha -->
+        <div class="input-group">
+            <i class="fa-solid fa-calendar-days icon"></i>
+            <select id="fecha" name="fecha" required>
+                <option value="">Selecciona una fecha</option>
+            </select>
+        </div>
+
+        <!-- Seleccionar Hora -->
+        <div class="input-group">
+            <i class="fa-solid fa-clock icon"></i>
+            <select name="hora" id="horarios" required disabled>
+                <option value="">Selecciona una fecha primero</option>
+            </select>
+        </div>
+
+        <!-- Motivo de la Cita -->
+        <div class="input-group">
+            <i class="fa-solid fa-comment-medical icon"></i>
+            <input type="text" name="motivo" id="motivo" placeholder="Motivo de la cita" required>
+        </div>
+
+        <button type="button" id="btnAbrirModal" disabled>Confirmar Cita</button>
+    </form>
+</div>
+
+<!-- Modal de Confirmación -->
+<div id="modalConfirmacion" class="modal">
+    <div class="modal-contenido">
+        <h3>¿Confirmar cita?</h3>
+        <p>Revisa la información antes de enviar.</p>
+
+        <div class="modal-buttons">
+            <button id="btnCancelar">Cancelar</button>
+            <button id="btnEnviar" class="confirm">Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Toast de Éxito -->
+<div id="toastExito" class="toast">¡Cita agendada con éxito! 🎉</div>
+
+<script>
+// =============== MODAL ===================
+document.getElementById("btnAbrirModal").onclick = () => {
+    document.getElementById("modalConfirmacion").style.display = "flex";
+};
+
+document.getElementById("btnCancelar").onclick = () => {
+    document.getElementById("modalConfirmacion").style.display = "none";
+};
+
+document.getElementById("btnEnviar").onclick = () => {
+    document.getElementById("formCita").submit();
+
+    const toast = document.getElementById("toastExito");
+    toast.classList.add("show");
+
+    setTimeout(() => toast.classList.remove("show"), 3000);
+};
+</script>
+
+<script>
+// =============== CARGA DE HORARIOS ===================
+const selectDoctor = document.getElementById("doctor_id");
+const inputFecha = document.getElementById("fecha");
+const selectHorarios = document.getElementById("horarios");
+const btnAbrirModal = document.getElementById("btnAbrirModal");
+
+async function cargarHorarios() {
+    const doctor = selectDoctor.value;
+    const fecha = inputFecha.value;
+
+    if (!doctor || !fecha) {
+        selectHorarios.innerHTML = `<option value="">Selecciona una fecha primero</option>`;
+        selectHorarios.disabled = true;
+        btnAbrirModal.disabled = true;
+        return;
+    }
+
+    const res = await fetch(`/horarios_disponibles?doctor=${doctor}&fecha=${fecha}`);
+    const data = await res.json();
+
+    selectHorarios.innerHTML = "";
+
+    if (data.length === 0) {
+        selectHorarios.innerHTML = `<option value="">No hay horarios disponibles</option>`;
+        selectHorarios.disabled = true;
+        btnAbrirModal.disabled = true;
+        return;
+    }
+
+    selectHorarios.disabled = false;
+    data.forEach(hora => {
+        const option = document.createElement("option");
+        option.value = hora;
+        option.textContent = hora;
+        selectHorarios.appendChild(option);
+    });
+
+    btnAbrirModal.disabled = true;
+}
+
+selectHorarios.addEventListener("change", () => {
+    btnAbrirModal.disabled = selectHorarios.value === "";
+});
+
+selectDoctor.addEventListener("change", cargarHorarios);
+inputFecha.addEventListener("change", cargarHorarios);
+</script>
+
+<script>
+// ------- GENERAR FECHAS (próximos 7 días) -------
+function cargarFechas() {
+    inputFecha.innerHTML = '<option value="">Selecciona una fecha</option>';
+
+    const hoy = new Date();
+    for (let i = 0; i < 7; i++) {
+        const fecha = new Date(hoy);
+        fecha.setDate(hoy.getDate() + i);
+
+        const fStr = fecha.toISOString().split("T")[0];
+
+        const option = document.createElement("option");
+        option.value = fStr;
+        option.textContent = fStr;
+
+        inputFecha.appendChild(option);
+    }
+}
+
+cargarFechas();
+</script>
+
+<script>
+// Habilitar botón Confirmar cuando todo esté seleccionado
+function validarFormulario() {
+    btnAbrirModal.disabled = !(
+        selectDoctor.value &&
+        inputFecha.value &&
+        selectHorarios.value &&
+        document.getElementById("motivo").value
+    );
+}
+
+selectDoctor.addEventListener("change", validarFormulario);
+inputFecha.addEventListener("change", validarFormulario);
+selectHorarios.addEventListener("change", validarFormulario);
+document.getElementById("motivo").addEventListener("input", validarFormulario);
+</script>
+
+</body>
+</html>

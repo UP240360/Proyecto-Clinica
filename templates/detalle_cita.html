@@ -1,0 +1,7 @@
+<h2>Detalle de la Cita</h2>
+<p><strong>Paciente:</strong> {{ cita.paciente.nombre_completo }}</p>
+<p><strong>Fecha:</strong> {{ cita.fecha }}</p>
+<p><strong>Hora:</strong> {{ cita.hora }}</p>
+<p><strong>Motivo:</strong> {{ cita.motivo }}</p>
+
+<a href="{{ url_for('citas') }}">Volver</a>

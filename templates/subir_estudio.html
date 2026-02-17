@@ -1,0 +1,14 @@
+<h1>Subir estudio para {{ paciente.nombre }}</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    <label>Fecha:</label>
+    <input type="date" name="fecha" required>
+
+    <label>Descripción:</label>
+    <input type="text" name="descripcion" required>
+
+    <label>Archivo PDF:</label>
+    <input type="file" name="pdf" accept="application/pdf" required>
+
+    <button type="submit">Guardar</button>
+</form>
